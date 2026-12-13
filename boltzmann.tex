@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=0.95in,top=0.85in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathmorphing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+% ---- author block: change these three lines to rebrand the paper ----
+\newcommand{\authorname}{Jimmy Edgar}
+\newcommand{\authoraffil}{Independent Researcher, Department of Romantic Thermodynamics}
+\newcommand{\footerline}{@jimmyedgar $\cdot$ Working Paper No.\ $kT\ln2$}
+% ----------------------------------------------------------------------
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\ttfamily \footerline}
+\fancyfoot[R]{\small \thepage}
+
+\captionsetup{font=small,labelfont=bf}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\KL}{D}
+
+\title{\vspace{-1.2cm}\Large Boltzmann Statistics of the Talking Stage: A Partition Function for Romantic Attention, a Second Law of Situationships, and the Thermodynamic Cost of a Matchmaker}
+\author{\authorname\\[2pt]\normalsize \authoraffil}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent We treat the talking stage as a system in thermal equilibrium. Candidates are energy levels, energy is how far out of your league they are, and the temperature of the market is how indiscriminate everyone is being tonight. We derive the Boltzmann distribution of attention from first principles: it is the unique distribution that maximizes the number of people you are vaguely talking to at a given average reach. On a ladder of leagues the expected reach follows Planck's law, and at 1 a.m.\ on a Saturday $37\%$ of attention goes to people three or more leagues up. The talking stage obeys a second law: its free energy can only fall, and with symmetric dynamics its disorder can only rise. A group chat has a heat capacity, which peaks at $0.44$ per member, and when more than half of it is spiraling it reaches negative absolute temperature. A matchmaker is a Maxwell's demon, and Landauer's principle prices her at $kT\ln n!$ per market; at body temperature, matching all of humanity costs $3.6\times10^{-10}$ joules.
+\end{abstract}
+
+\section{The Boltzmann Law of the Talking Stage}
+
+\begin{definition}[Talking stage]\label{def:ts}
+A single person can talk to candidates $i=1,\dots,N$. Candidate $i$ has an \emph{energy} $E_i\ge0$, the effort needed to keep that conversation alive, measured in leagues above the person's own. An \emph{attention distribution} is a probability vector $p$. Its \emph{average reach} is $U(p)=\sum_ip_iE_i$, and its \emph{entropy} is $S(p)=-\sum_ip_i\ln p_i$; the number $e^{S}$ is the effective number of people the person is talking to. We set Boltzmann's constant to one, so temperature is also measured in leagues.
+\end{definition}
+
+\begin{theorem}[Boltzmann law of the talking stage]\label{thm:boltzmann}
+Suppose the energies are not all equal, and let $E_{\min}$ and $\bar E$ be their minimum and their unweighted mean. For every average reach $U\in(E_{\min},\bar E)$ there is a unique temperature $T>0$ such that the attention distribution of maximum entropy with $U(p)=U$ is unique and equal to
+\[
+  q_i=\frac{e^{-E_i/T}}{Z},\qquad Z=\sum_{j=1}^{N}e^{-E_j/T}.
+\]
+As $T\to0$ all attention goes to the candidates in your own league ($E_i=E_{\min}$). As $T\to\infty$ attention is spread equally over everyone.
+\end{theorem}
+
+\noindent The temperature $T$ is the Lagrange multiplier of the reach constraint: it measures how much entropy a person is willing to trade for a unit of reach. Low temperatures occur on Tuesday evenings and among people who have recently been to therapy. High temperatures occur after midnight.
+
+\begin{proof}
+The mean energy of $q$, $U(T)=\sum_iE_ie^{-E_i/T}/Z$, is continuous, has $dU/dT=\mathrm{Var}_q(E)/T^2>0$, and tends to $E_{\min}$ as $T\to0$ and to $\bar E$ as $T\to\infty$, so exactly one $T$ attains each $U\in(E_{\min},\bar E)$. Now take any $p$ with $U(p)=U$. Since $-\ln q_i=E_i/T+\ln Z$,
+\[
+  -\sum_ip_i\ln q_i=\frac{U}{T}+\ln Z=-\sum_iq_i\ln q_i=S(q),
+\]
+so $S(q)-S(p)=\sum_ip_i\ln(p_i/q_i)=\KL(p\,\|\,q)\ge0$, with equality if and only if $p=q$ (Gibbs' inequality \cite{cover2006}). The limits follow from $q_i/q_j=e^{-(E_i-E_j)/T}$.
+\end{proof}
+
+\noindent This is Jaynes' derivation of statistical mechanics from information theory \cite{jaynes1957,shannon1948}, which in turn recovers Boltzmann \cite{boltzmann1877}. The usual thermodynamic identities hold: $U=-\partial\ln Z/\partial(1/T)$, the free energy is $F=-T\ln Z$, and $S=(U-F)/T$.
+
+\section{The League Ladder}
+
+Suppose there is one candidate at each league $k=0,1,2,\dots$ above your own, with energy $E_k=k\varepsilon$. The Boltzmann distribution is then geometric.
+
+\begin{proposition}[Planck's law of reach]\label{prop:ladder}
+Let $x=\varepsilon/T$. Then $Z=1/(1-e^{-x})$, the attention paid to league $k$ is $q_k=(1-e^{-x})e^{-kx}$, and
+\[
+  \langle k\rangle=\frac{1}{e^{x}-1},\qquad
+  S=\frac{x}{e^{x}-1}-\ln\!\big(1-e^{-x}\big),\qquad
+  \Pr(k\ge j)=e^{-jx}.
+\]
+\end{proposition}
+
+\begin{proof}
+$Z$ is a geometric series. $\langle k\rangle=\sum_kkq_k$ is the mean of a geometric distribution with ratio $e^{-x}$. Since $-\ln q_k=-\ln(1-e^{-x})+kx$, taking expectations gives $S$. Finally $\sum_{k\ge j}q_k=e^{-jx}$.
+\end{proof}
+
+\noindent The expected number of leagues you reach above your own is the Planck distribution, which is also the mean occupation of a mode of black-body radiation. Shooting your shot is thermally activated: the probability of reaching $j$ leagues up falls off like the Arrhenius factor $e^{-j\varepsilon/T}$.
+
+\paragraph{Calibration.} The temperatures below are illustrative and were chosen by consensus of the author.
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+ & Tuesday, $T=\varepsilon/2$ & baseline, $T=\varepsilon$ & Saturday 1 a.m., $T=3\varepsilon$\\
+\midrule
+attention to own league, $q_0$ & $86.5\%$ & $63.2\%$ & $28.3\%$\\
+mean reach $\langle k\rangle$ (leagues) & $0.16$ & $0.58$ & $2.53$\\
+effective number of people, $e^{S}$ & $1.58$ & $2.83$ & $8.19$\\
+attention $\ge3$ leagues up & $0.25\%$ & $4.98\%$ & $36.8\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent At 1 a.m.\ the share of attention aimed three or more leagues up is $e^{-1}$, the same constant that governs when to stop dating in the secretary problem. We do not investigate the coincidence.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth, height=5.7cm,
+  xmin=-0.4, xmax=8.4, ymin=0, ymax=0.92,
+  xlabel={leagues above your own, $k$}, ylabel={share of attention $q_k$},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  xtick={0,...,8},
+  legend style={font=\footnotesize,draw=none,at={(0.98,0.97)},anchor=north east},legend cell align=left]
+  \addplot[very thick,blue!70!black,mark=*,mark size=1.8pt,samples at={0,...,8}] {(1-exp(-2))*exp(-2*x)};
+  \addlegendentry{Tuesday, $T=\varepsilon/2$}
+  \addplot[very thick,orange!80!black,mark=square*,mark size=1.6pt,samples at={0,...,8}] {(1-exp(-1))*exp(-x)};
+  \addlegendentry{baseline, $T=\varepsilon$}
+  \addplot[very thick,red!70!black,mark=triangle*,mark size=2.2pt,samples at={0,...,8}] {(1-exp(-1/3))*exp(-x/3)};
+  \addlegendentry{Saturday 1 a.m., $T=3\varepsilon$}
+\end{axis}
+\end{tikzpicture}
+\caption{Boltzmann distribution of attention on the league ladder (Proposition~\ref{prop:ladder}). Cold markets put almost all attention in the ground state. Hot markets spread it over the ladder, and the effective number of people being talked to rises from $1.6$ to $8.2$.}
+\label{fig:ladder}
+\end{figure}
+
+\section{The Second Law}
+
+The literature has established that texting is a Markov chain. We accept this and let attention evolve as $p_{t+1}=p_tP$ for a stochastic matrix $P$ with stationary distribution $q$, so that left alone the talking stage relaxes toward the Boltzmann distribution at temperature $T$. Define the free energy of an attention distribution as $F(p)=U(p)-T\,S(p)$.
+
+\begin{theorem}[Second law of the talking stage]\label{thm:second}
+\begin{enumerate}\itemsep0pt
+  \item $F(p)=-T\ln Z+T\,\KL(p\,\|\,q)$, so $F$ is minimized exactly at the Boltzmann distribution.
+  \item $F(p_t)$ is non-increasing in $t$.
+  \item If $P$ is doubly stochastic (no candidate is a net sink of attention), the entropy $S(p_t)$ is non-decreasing: the disorder of the talking stage can only increase.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Substitute $E_i=-T\ln q_i-T\ln Z$ into $U(p)$ to get
+\[F(p)=-T\sum_ip_i\ln q_i-T\ln Z+T\sum_ip_i\ln p_i=-T\ln Z+T\,\KL(p\,\|\,q).\] (2) Relative entropy contracts under a Markov kernel, $\KL(pP\,\|\,qP)\le\KL(p\,\|\,q)$ \cite{cover2006}, and $qP=q$. (3) If $P$ is doubly stochastic the uniform distribution $u$ is stationary, and $S(p)=\ln N-\KL(p\,\|\,u)$; apply (2) with $q=u$, which is the case $T=\infty$.
+\end{proof}
+
+\begin{corollary}[No spontaneous clarity]
+A talking stage left to itself never becomes more exclusive. Reducing its entropy requires work to be done on it by someone, which is the subject of Section~\ref{sec:demon}.
+\end{corollary}
+
+\section{The Heat Capacity of a Group Chat}
+
+A group chat has $M$ members. Each is either \emph{fine} (energy $0$) or \emph{spiraling} (energy $\varepsilon$), independently and in equilibrium at temperature $T$. Its energy is $U=M\varepsilon/(e^{\varepsilon/T}+1)$ and its heat capacity is $C=dU/dT$, the extra spiraling produced per unit of added drama.
+
+\begin{proposition}[The group chat has a capacity]\label{prop:schottky}
+With $y=\varepsilon/(2T)$, $C=M\,y^2\operatorname{sech}^2y$. It has a unique maximum at the root $y^\star\approx1.1997$ of $y\tanh y=1$, at which
+\[
+  T^\star=\frac{\varepsilon}{2y^\star}\approx0.4168\,\varepsilon,\qquad
+  C_{\max}=M\big(y^{\star2}-1\big)\approx0.4392\,M.
+\]
+\end{proposition}
+
+\begin{proof}
+Differentiating gives $C=M x^2e^x/(1+e^x)^2$ with $x=\varepsilon/T=2y$, and $x^2e^x/(1+e^x)^2=x^2/(e^{-x/2}+e^{x/2})^2=y^2\operatorname{sech}^2y$. Then $\frac{d}{dy}(y^2\operatorname{sech}^2y)=2y\operatorname{sech}^2y\,(1-y\tanh y)$, and $y\tanh y$ increases strictly from $0$ to $\infty$ on $y>0$, so there is one critical point and it is a maximum. At it $\tanh y^\star=1/y^\star$, so $\operatorname{sech}^2y^\star=1-1/y^{\star2}$ and $C_{\max}=M(y^{\star2}-1)$.
+\end{proof}
+
+\noindent In physics this is the Schottky anomaly. A chat of eight friends can absorb at most $3.51$ units of spiraling per unit of drama, and does so when the drama is about $0.42$ of the cost of a spiral. Colder chats do not react to news; hotter chats are already saturated.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth, height=5.4cm,
+  xmin=0, xmax=3, ymin=0, ymax=0.52,
+  xlabel={drama temperature $T/\varepsilon$}, ylabel={heat capacity per member $C/M$},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  yticklabel style={/pgf/number format/fixed}]
+  \addplot[very thick,blue!70!black,domain=0.03:3,samples=200] {(1/x)^2*exp(1/x)/(1+exp(1/x))^2};
+  \draw[dotted,thick] (axis cs:0.4168,0) -- (axis cs:0.4168,0.4392);
+  \fill[red!70!black] (axis cs:0.4168,0.4392) circle (2.2pt);
+  \node[font=\scriptsize,anchor=west] at (axis cs:0.48,0.465) {$T^\star=0.417\,\varepsilon$, $C_{\max}=0.439$ per member};
+  \node[font=\scriptsize,anchor=west,align=left] at (axis cs:1.6,0.25) {saturated: everyone\\is already spiraling};
+  \node[font=\scriptsize,anchor=west] (fz) at (axis cs:0.62,0.045) {frozen: nobody reacts};
+  \draw[-{Stealth[length=1.6mm]},thin] (fz.west) -- (axis cs:0.16,0.012);
+\end{axis}
+\end{tikzpicture}
+\caption{Heat capacity of a group chat of two-level members (Proposition~\ref{prop:schottky}). The chat responds most to added drama at $T^\star\approx0.417\,\varepsilon$.}
+\label{fig:schottky}
+\end{figure}
+
+\begin{proposition}[Negative temperature]\label{prop:negative}
+If a fraction $f$ of the chat is spiraling, the temperature consistent with $f$ satisfies $1/T=\varepsilon^{-1}\ln\big((1-f)/f\big)$. It is negative if and only if $f>1/2$.
+\end{proposition}
+
+\begin{proof}
+Solve $f=1/(e^{\varepsilon/T}+1)$ for $1/T$.
+\end{proof}
+
+\noindent A system at negative temperature is hotter than any system at positive temperature: heat flows out of it into anything it touches \cite{ramsey1956}. This is the formal reason not to add your partner to a group chat in which more than half the members are spiraling about your partner.
+
+\section{The Matchmaker Is a Maxwell's Demon}\label{sec:demon}
+
+Maxwell imagined a demon that sorts fast molecules from slow ones and so reduces entropy without doing work \cite{maxwell1871}. A matchmaker sorts singles into couples. The resolution of the paradox is that the demon must record what it learns, and resetting its memory costs at least $kT\ln2$ of dissipated heat per bit erased \cite{landauer1961,bennett1982}. The bound has been measured in the laboratory \cite{berut2012}.
+
+\begin{proposition}[Landauer price of a matchmaker]\label{prop:landauer}
+Suppose all perfect matchings of $n$ men and $n$ women are a priori equally likely to be the right one. A matchmaker who records the right one and then resets her memory for the next market dissipates at least
+\[
+  Q\;\ge\;kT\ln(n!)\;=\;kT\ln2\cdot\log_2(n!) .
+\]
+\end{proposition}
+
+\begin{proof}
+There are $n!$ equally likely perfect matchings, so her record carries $\log_2(n!)$ bits of entropy, and erasing it costs at least $kT\ln2$ per bit by Landauer's principle \cite{landauer1961}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  p/.style={circle,draw,thick,minimum size=0.42cm,inner sep=0pt},
+  ar/.style={-{Stealth[length=2.2mm]},thick}]
+  \draw[very thick] (0,0) rectangle (9,3.2);
+  \draw[very thick] (4.5,0) -- (4.5,1.15);
+  \draw[very thick] (4.5,2.05) -- (4.5,3.2);
+  \draw[thick,gray] (4.5,1.15) -- (4.85,1.6);
+  \node[font=\footnotesize,align=center] at (2.25,3.5) {unsorted singles (high entropy)};
+  \node[font=\footnotesize,align=center] at (6.75,3.5) {couples (low entropy)};
+  \foreach \x/\y/\c in {0.6/0.6/blue,1.5/2.4/red,2.3/1.2/blue,3.3/2.6/red,3.6/0.5/red,1.1/1.6/blue,2.9/1.9/blue,3.9/1.4/red}{
+    \node[p,fill=\c!15] at (\x,\y) {};}
+  \foreach \x/\y in {5.4/2.4,6.9/2.4,5.4/0.8,6.9/0.8}{
+    \node[p,fill=blue!15] (a) at (\x,\y) {};
+    \node[p,fill=red!15] (b) at (\x+0.55,\y) {};
+    \draw[thick] (a)--(b);}
+  \node[font=\footnotesize,align=center,fill=white,inner sep=2pt,draw,rounded corners=2pt] (d) at (4.5,-0.9) {matchmaker: keeps $\log_2 n!$ bits of notes};
+  \draw[ar] (d.north) -- (4.5,1.45);
+  \node[font=\footnotesize,align=center] at (10.6,1.6) {erasing\\the notes:\\$\ge kT\ln n!$};
+  \draw[ar,decorate,decoration={snake,amplitude=1.2pt,segment length=6pt}] (9.1,1.6) -- (9.75,1.6);
+\end{tikzpicture}
+\caption{The matchmaker as Maxwell's demon. She lowers the entropy of the market by letting people through the door in pairs, which requires knowing who goes with whom. The second law is restored when she forgets (Proposition~\ref{prop:landauer}).}
+\label{fig:demon}
+\end{figure}
+
+\paragraph{Calibration.} Take the illustrative case of all humanity, $n=4\times10^9$ couples, and a matchmaker at body temperature, $T=310$\,K, which is $37\,^\circ$C, the same $37$ again. Then $\log_2(n!)\approx1.22\times10^{11}$ bits, $kT\ln2\approx2.97\times10^{-21}$\,J, and
+\[
+  Q\;\ge\;3.6\times10^{-10}\ \text{J},
+\]
+less than a one-watt phone screen uses in a nanosecond. The binding constraint on solving dating is therefore not thermodynamic.
+
+\begin{remark}[Gossip]
+Landauer's bound is paid on erasure, not on acquisition: a demon that never forgets need not dissipate anything \cite{bennett1982}. A matchmaker who keeps every note on every client indefinitely therefore operates below the Landauer cost. In the industry this is called gossip, and Proposition~\ref{prop:landauer} shows it is the thermodynamically efficient business model.
+\end{remark}
+
+\section{Conclusion}
+
+The talking stage is a canonical ensemble. Attention is distributed by the Boltzmann law because that distribution keeps the most options open at a given reach, the market's temperature sets how far up the ladder people aim, and a group chat behaves like a paramagnet with a finite capacity for drama and an unstable regime at negative temperature. Left alone the talking stage only becomes more disordered, and the work needed to sort it has a strict thermodynamic price that is negligible in practice, which leaves the other costs unexplained. The earlier paper in this series on situationships \cite{edgar2026c} can be read as the non-equilibrium case.
+
+\paragraph{Data and code availability.} None, as is traditional.
+
+\begin{thebibliography}{99}\small
+\bibitem{bennett1982} C.~H. Bennett. The thermodynamics of computation---a review. \emph{International Journal of Theoretical Physics}, 21(12):905--940, 1982.
+\bibitem{berut2012} A.~B\'erut, A.~Arakelyan, A.~Petrosyan, S.~Ciliberto, R.~Dillenschneider, and E.~Lutz. Experimental verification of Landauer's principle linking information and thermodynamics. \emph{Nature}, 483:187--189, 2012.
+\bibitem{boltzmann1877} L.~Boltzmann. \"Uber die Beziehung zwischen dem zweiten Hauptsatze der mechanischen W\"armetheorie und der Wahrscheinlichkeitsrechnung respektive den S\"atzen \"uber das W\"armegleichgewicht. \emph{Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften in Wien}, 76, 1877.
+\bibitem{cover2006} T.~M. Cover and J.~A. Thomas. \emph{Elements of Information Theory}. Wiley, 2nd edition, 2006.
+\bibitem{edgar2026c} J.~Edgar. The situationship is a Ponzi scheme. Working Paper No.\ $t^\star\approx3$, 2026.
+\bibitem{jaynes1957} E.~T. Jaynes. Information theory and statistical mechanics. \emph{Physical Review}, 106(4):620--630, 1957.
+\bibitem{landauer1961} R.~Landauer. Irreversibility and heat generation in the computing process. \emph{IBM Journal of Research and Development}, 5(3):183--191, 1961.
+\bibitem{maxwell1871} J.~C. Maxwell. \emph{Theory of Heat}. Longmans, Green, and Co., 1871.
+\bibitem{ramsey1956} N.~F. Ramsey. Thermodynamics and statistical mechanics at negative absolute temperatures. \emph{Physical Review}, 103(1):20--28, 1956.
+\bibitem{shannon1948} C.~E. Shannon. A mathematical theory of communication. \emph{Bell System Technical Journal}, 27(3):379--423, 1948.
+\end{thebibliography}
+
+\end{document}
